@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tourist Places')}"></head>
+<body>
+<!--  <nav th:replace="~{fragments/layout :: navbar}"></nav>  -->
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h1 style="margin: 0;">Tourist Places</h1>
+    <form th:action="@{/logout}" method="post" style="margin: 0;">
+        <button type="submit" class="btn-secondary">Logout</button>
+    </form>
+</div>
+
+<div th:if="${successMessage}" class="msg-ok" th:text="${successMessage}"></div>
+<div th:if="${errorMessage}" class="msg-err" th:text="${errorMessage}"></div>
+
+<form th:action="@{/places/save}" th:object="${placeForm}" method="post" class="card">
+    <h2 th:text="${editing} ? 'Edit Tourist Place' : 'Add Tourist Place'">Add Tourist Place</h2>
+
+    <input type="hidden" th:field="*{placeId}">
+
+    <div class="row">
+        <label for="name">Name *</label>
+        <input id="name" type="text" th:field="*{name}" required>
+        <div class="err" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+    </div>
+
+    <div class="row">
+        <label for="location">Location *</label>
+        <input id="location" type="text" th:field="*{location}" required>
+        <div class="err" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></div>
+    </div>
+
+    <div class="row">
+        <label for="category">Category *</label>
+        <input id="category" type="text" th:field="*{category}" required>
+        <div class="err" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+    </div>
+
+    <div class="row">
+        <label for="broadCategory">Broad Category *</label>
+        <input id="broadCategory" type="text" th:field="*{broadCategory}" required>
+    </div>
+
+    <div class="row">
+        <label for="datasetRegion">Region *</label>
+        <input id="datasetRegion" type="text" th:field="*{datasetRegion}" required>
+    </div>
+
+    <div class="row">
+        <label for="latitude">Latitude *</label>
+        <input id="latitude" type="number" step="0.000001" th:field="*{latitude}" required>
+    </div>
+
+    <div class="row">
+        <label for="longitude">Longitude *</label>
+        <input id="longitude" type="number" step="0.000001" th:field="*{longitude}" required>
+    </div>
+
+    <div class="row">
+        <label for="capacity">Capacity *</label>
+        <input id="capacity" type="number" min="1" th:field="*{appThresholdCapacity}" required>
+    </div>
+
+    <div class="row">
+        <label for="entryFee">Entry Fee</label>
+        <input id="entryFee" type="text" th:field="*{entryFeeCost}" placeholder="e.g. Free or INR 50">
+    </div>
+
+    <div class="row">
+        <label for="timings">Opening Timings</label>
+        <input id="timings" type="text" th:field="*{openingTimings}" placeholder="e.g. 6:00 AM - 6:00 PM">
+    </div>
+
+    <div class="row">
+        <label for="minFee">Minimum Fee (INR)</label>
+        <input id="minFee" type="number" step="0.5" min="0" th:field="*{minimumFeeInr}">
+    </div>
+
+    <div class="row">
+        <label>
+            <input type="checkbox" th:field="*{weekendPeak}"> Weekend Peak Spot
+        </label>
+    </div>
+
+    <div class="row">
+        <label for="highlights">Highlights</label>
+        <textarea id="highlights" rows="2" th:field="*{highlights}"></textarea>
+    </div>
+
+    <button type="submit" th:text="${editing} ? 'Update' : 'Save'">Save</button>
+    <a th:if="${editing}" th:href="@{/places}" class="btn-link btn-secondary">Cancel</a>
+</form>
+
+<h2>All Places (<span th:text="${places.size()}">0</span>)</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Category</th>
+            <th>Region</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="p : ${places}">
+            <td th:text="${p.placeId}">1</td>
+            <td th:text="${p.name}">Name</td>
+            <td th:text="${p.location}">Location</td>
+            <td th:text="${p.category}">Category</td>
+            <td th:text="${p.datasetRegion}">Region</td>
+            <td th:text="${p.appThresholdCapacity}">100</td>
+            <td>
+                <a th:href="@{/places(editId=${p.placeId})}" class="btn-link btn-secondary">Edit</a>
+                <form th:action="@{/places/delete/{id}(id=${p.placeId})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn-danger"
+                            onclick="return confirm('Delete this place?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

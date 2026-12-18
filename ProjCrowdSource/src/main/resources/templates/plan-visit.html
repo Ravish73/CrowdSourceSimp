@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Planned Visits')}"></head>
+<body>
+
+<!-- Top bar: Title + Logged-in User in corner -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h1 style="margin: 0;">Planned Visits</h1>
+    <div>
+        Logged in as: <strong th:text="${loggedInUser.fullName}">User</strong>
+        <form th:action="@{/logout}" method="post" style="display: inline; margin-left: 12px;">
+            <button type="submit" class="btn-secondary">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div th:if="${planSuccess}" class="msg-ok" th:text="${planSuccess}"></div>
+<div th:if="${planError}" class="msg-err" th:text="${planError}"></div>
+
+<!-- Side-by-side layout -->
+<div style="display: flex; gap: 24px; align-items: flex-start;">
+
+    <!-- Left: Plan Visit Form -->
+    <form th:action="@{/user/visits/save}" th:object="${planVisitRequest}" method="post" class="card" style="flex: 1;">
+        <h2 th:text="${editing} ? 'Edit Planned Visit' : 'Add Planned Visit'">Add Planned Visit</h2>
+
+        <input type="hidden" th:field="*{planId}">
+        <input type="hidden" th:field="*{userId}">
+
+        <div class="row">
+            <label for="destinationId">Tourist Place *</label>
+            <select id="destinationId" th:field="*{destinationId}" required>
+                <option value="">-- Select Place --</option>
+                <option th:each="place : ${destinations}"
+                        th:value="${place.placeId}"
+                        th:text="${place.name}">
+                </option>
+            </select>
+            <div class="err" th:if="${#fields.hasErrors('destinationId')}" th:errors="*{destinationId}"></div>
+        </div>
+
+        <div class="row">
+            <label for="visitDate">Visit Date *</label>
+            <input id="visitDate" type="date" th:field="*{visitDate}" required>
+            <div class="err" th:if="${#fields.hasErrors('visitDate')}" th:errors="*{visitDate}"></div>
+        </div>
+
+        <div class="row">
+            <label for="timeSlot">Time Slot *</label>
+            <select id="timeSlot" th:field="*{timeSlot}" required>
+                <option value="">-- Select Time Slot --</option>
+                <option th:each="slot : ${timeSlots}"
+                        th:value="${slot}"
+                        th:text="${slot.displayName}">
+                </option>
+            </select>
+            <div class="err" th:if="${#fields.hasErrors('timeSlot')}" th:errors="*{timeSlot}"></div>
+        </div>
+
+        <div class="row">
+            <label for="groupSize">Group Size *</label>
+            <input id="groupSize" type="number" th:field="*{groupSize}" min="1" max="100" required>
+            <div class="err" th:if="${#fields.hasErrors('groupSize')}" th:errors="*{groupSize}"></div>
+        </div>
+
+        <button type="submit" th:text="${editing} ? 'Update' : 'Save'">Save</button>
+        <a th:if="${editing}" th:href="@{/user}" class="btn-link btn-secondary">Cancel</a>
+    </form>
+
+    <!-- Right: Logged-in User's Pre-Planned Visits (only shown if they have any) -->
+    <div th:if="${!#lists.isEmpty(myVisits)}" class="card" style="flex: 1;">
+        <h2>Your Planned Visits (<span th:text="${myVisits.size()}">0</span>)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Place</th>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Group</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="v : ${myVisits}">
+                    <td th:text="${v.place.name}">Place</td>
+                    <td th:text="${#temporals.format(v.visitDate, 'dd MMM yyyy')}">Date</td>
+                    <td th:text="${v.timeSlot.displayName}">Slot</td>
+                    <td th:text="${v.groupSize}">1</td>
+                    <td>
+                        <a th:href="@{/user(editId=${v.planId})}" class="btn-link btn-secondary">Edit</a>
+                        <form th:action="@{/user/visits/delete/{id}(id=${v.planId})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn-danger"
+                                    onclick="return confirm('Delete this visit?');">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
