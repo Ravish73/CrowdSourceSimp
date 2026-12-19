@@ -78,7 +78,7 @@ public class AdminController
 	            TouristPlace saved = touristPlaceService.savePlace(placeForm);
 	            redirectAttributes.addFlashAttribute("successMessage",
 	                    (isUpdate ? "Updated" : "Added") + " tourist place: " + saved.getName());
-	            return "redirect:/places";
+	            return "redirect:/admin/places";
 	        } catch (IllegalArgumentException ex) {
 	            model.addAttribute("errorMessage", ex.getMessage());
 	            model.addAttribute("editing", placeForm.getPlaceId() != null);

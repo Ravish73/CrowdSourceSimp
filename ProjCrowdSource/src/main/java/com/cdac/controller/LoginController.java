@@ -11,11 +11,11 @@ import com.cdac.service.TouristPlaceService;
 import lombok.RequiredArgsConstructor;
 
 @Controller
-@RequiredArgsConstructor
+
 @RequestMapping("/")
 public class LoginController {
 
-    private final TouristPlaceService touristPlaceService;
+    
 
     @GetMapping
     public String home() {

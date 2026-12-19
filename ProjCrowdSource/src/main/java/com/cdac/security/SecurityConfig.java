@@ -34,7 +34,9 @@ import org.springframework.security.web.SecurityFilterChain;
 			http.httpBasic(Customizer.withDefaults());//kepp Basic AuthFilter 
 			
 			//4. Add URL Based autorization rules 
-			http.authorizeHttpRequests(request ->request.requestMatchers("/","/login","/logout","/register","/error").permitAll()
+			http.authorizeHttpRequests(request ->request.requestMatchers("/","/login","/logout","/forgot-password"
+					,"/reset-password"
+					,"/register","/error").permitAll()
 //					.requestMatchers(HttpMethod.GET,"/companies").permitAll()
 					.requestMatchers(HttpMethod.POST,"/admin/**").hasRole("ADMIN")
 					.requestMatchers(HttpMethod.POST,"/user/**").hasRole("TOURIST")
