@@ -93,6 +93,12 @@
         You have been logged out.
     </div>
 
+    <!-- Message after registration or password reset -->
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${param.resetSuccess}" class="alert alert-success">
+        Password updated successfully. Please sign in.
+    </div>
+
     <form th:action="@{/login}" method="post">
         <div class="form-group">
             <label for="username">Username</label>
@@ -117,11 +123,7 @@
                     
                  -->
        <div class="footer-link">
-     		 Account Registration<a href="/register">Sign Up</a>
-   		 </div>
-   		 
-   		<div class="footer-link">
-     		 <a href="/forgot-password">forget password</a>
+     		 Account Registration <a th:href="@{/register}">Sign Up</a>
    		 </div>
     </form>
 </div>

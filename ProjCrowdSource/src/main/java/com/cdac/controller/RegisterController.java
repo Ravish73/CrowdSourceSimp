@@ -28,7 +28,7 @@ public class RegisterController {
 		
 		model.addAttribute("registerRequest", new RegisterRequest());
 		
-		return "/register";
+		return "register";
 	}
 	
 	@PostMapping("/register")
@@ -37,10 +37,10 @@ public class RegisterController {
 		
 		if(result.hasErrors()) {
 			
-			return "/register";
+			return "register";
 		}
 		
-		if(!request.getPassowrd().equals(request.getConfirmPassword())) {
+		if(!request.getPassword().equals(request.getConfirmPassword())) {
 			
 			result.rejectValue("confirmPassword","password.mismatch",
 					"Password and confirm password do not match");
@@ -49,7 +49,7 @@ public class RegisterController {
 		
 		try {
 			regService.registerUser(request.getFullName(), 
-					request.getEmail(), request.getPassowrd());
+					request.getEmail(), request.getPassword());
 			
 			redirectAttributes.addFlashAttribute("successMessage", "Registration successfull! ");
 			return "redirect:/login";
@@ -59,7 +59,7 @@ public class RegisterController {
 		}
 			
 		
-		return "/register";
+		return "register";
 		
 	}
 	

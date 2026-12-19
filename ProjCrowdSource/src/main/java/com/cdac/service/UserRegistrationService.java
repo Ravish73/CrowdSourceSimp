@@ -18,8 +18,8 @@ public class UserRegistrationService {
 	private final PasswordEncoder passEncoder;
 	
 	public User registerUser(String fullName,String email,String password) {
-		
-		if(userRepo.existsByEmail(email)) {
+		String trimmedEmail = email.trim();
+		if(userRepo.existsByEmailIgnoreCase(trimmedEmail)) {
 			
 			throw new IllegalArgumentException("Email is already registered");
 				
@@ -29,8 +29,8 @@ public class UserRegistrationService {
 		
 		
 		User user = new User(
-				fullName,
-				email,
+				fullName.trim(),
+				trimmedEmail,
 				encodePass,
 				Role.ROLE_TOURIST
 				);
